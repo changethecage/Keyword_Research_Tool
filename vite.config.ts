@@ -13,6 +13,11 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    // Bind on all interfaces (IPv4 + IPv6) so the server is reachable from the
+    // VM desktop browser and any proxy/tunnel, not just loopback.
     host: true,
+    // Allow requests arriving via a proxied/tunnel hostname (e.g. when viewing
+    // through a forwarded URL). Without this, Vite blocks non-localhost hosts.
+    allowedHosts: true,
   },
 });
